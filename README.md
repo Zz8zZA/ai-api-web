@@ -93,10 +93,10 @@
 | AgentRouter   | [注册](https://agentrouter.org/register?aff=VF9s)           | 每天签到约 `$25`                  | 1 年以上 GitHub 账号                |
 | APIKey Casa   | [注册](https://apikey.casa/register)                        | 每天签到约 `$20`；100 并发        | 按 Telegram 要求获取邀请码          |
 | FreeGG        | [注册](https://freegg.app/sign-up?aff=PpqN)                 | 每天登录约 `$20`                  | 开放注册状态可能变化                |
-| Telegram 群组 | [加入群组](https://t.me/+jk4wiTAjsBA5NGFh)                  | 入群约 `$100`；每天签到约 `$100`  | 以群组公告为准                      |
+| keyruo公益    | [加入群组](https://t.me/+jk4wiTAjsBA5NGFh)                  | 入群约 `$100`；每天签到约 `$100`  | 以群组公告为准                      |
 | Omniai        | [注册](https://sub.omniai.cc/register?aff=XYAW35FFVFAS)     | 每天签到约 `$300`；100 轮限制     | Telegram 群组注册码                 |
 | 星驰 API      | [注册](https://xingchiapi.com/register?aff=8BFC8A72SH43)    | 每天签到约 `$300`；100 轮限制     | 以站点规则为准                      |
-| KSC API       | [注册](https://api3.kscsnkli.site/sign-up?aff=85F5F2745CBA) | GPT 活动倍率 `0x00`；低价国产模型 | 以实际计费页面为准                  |
+| 异常芙芙 API   | [注册](https://api3.kscsnkli.site/sign-up?aff=85F5F2745CBA) | GPT 活动倍率 `0x00`；低价国产模型 | 以实际计费页面为准                  |
 | OpenMinds     | [注册](https://openminds.one/register?aff=PK32RARAD4NB)     | 每天约 `$200`；上下文 `300K`      | 额度规则可能变化                    |
 | Jarvis AI     | [注册](https://jarvisai.to/register?aff=DS799CZBRFJB)       | 每天签到约 `$300`；上下文 `250K`  | 以站点规则为准                      |
 | DuduPlus      | [注册](https://api.duduplus.cv/register?aff=33D5GXC2ZEX4)   | 每天 Telegram 签到约 `$100`       | 需要网络代理                  |
