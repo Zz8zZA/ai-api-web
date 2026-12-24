@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <meta name="description" content="整理 AI API 公益站点，查看注册要求、签到额度与站点限制。">
+  <title>公益 API 导航 · AI API 公益站</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f7f4;
+      --paper: #fff;
+      --ink: #18231e;
+      --muted: #596b61;
+      --line: #e4eae5;
+      --green: #17764f;
+      --green-soft: #e7f3ec;
+      --lime: #d9f27c;
+      --shadow: 0 12px 32px rgba(27, 48, 37, .055);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar { height: 74px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; gap: 10px; align-items: center; font-weight: 760; letter-spacing: -.03em; text-decoration: none; }
+    .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 10px; background: var(--green); color: white; font-size: 16px; }
+    .top-note { color: var(--muted); font-size: 13px; }
+    [hidden] {display:none!important}
+    .hero {padding:42px 0 8px}
+    h1 {font-size:clamp(32px,4.5vw,52px);letter-spacing:-.045em;margin:0 0 12px;line-height:1.15}
+    .hero p,footer {font-size:14px;color:var(--muted);line-height:1.75;margin:0}
+    section {margin:30px 0 42px}
+    .section-title,.card-top,.card-foot,.toolbar,.visit,.search,.filters {display:flex;align-items:center;gap:10px}
+    .section-title,.card-top,.card-foot,.toolbar {justify-content:space-between}
+    .section-title {margin-bottom:16px}
+    h2,h3 {margin:0;font-size:21px;letter-spacing:-.025em}
+    h3 {font-size:18px;overflow-wrap:anywhere}
+    .section-title span,.domain {font-size:13px;color:var(--muted)}
+    .grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .recommended-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card {display:flex;flex-direction:column;padding:21px;border:1px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:0 2px 5px #142d1e03}
+    .badge,.fact {display:inline-block;font-size:12px;border-radius:7px;padding:5px 9px;background:#eef3ef;color:#40594b;line-height:1.45}
+    .badge {flex:none;font-weight:650}
+    .stable {background:var(--green-soft);color:var(--green)}
+    .paused {background:#fff0e9;color:#983614}
+    .domain {margin:5px 0 18px;overflow-wrap:anywhere}
+    .facts {display:flex;gap:7px;flex-wrap:wrap}
+    .fact:first-child {color:var(--green);background:var(--green-soft);font-weight:650}
+    .card-tools {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+    .rating {font-size:12px;color:var(--muted);font-weight:650}
+    .registered-toggle {display:inline-flex;align-items:center;gap:7px;min-height:28px;color:var(--muted);font-size:12px;cursor:pointer}
+    .registered-toggle input {width:16px;height:16px;margin:0;accent-color:var(--green);cursor:pointer}
+    #grid .is-registered {background:#eff1ef;color:#444d46;border-color:#d9dfda;box-shadow:none}
+    #grid .is-registered .badge:not(.paused),#grid .is-registered .fact {background:#e0e5e1;color:#465148}
+    #grid .is-registered .visit {color:#465148}
+    #grid .is-registered .card-foot {border-color:#d6ddd7}
+    #grid .is-registered .registered-toggle {font-weight:700}
+    #grid .is-registered .registered-toggle input {accent-color:#58645b}
+    .description {flex:1;font-size:14px;line-height:1.7;color:#485a50;margin:12px 0 18px}
+    .card-foot {border-top:1px solid var(--line);padding-top:14px;flex-wrap:wrap}
+    time {font-variant-numeric:tabular-nums}
+    .site-updated {font-size:12px;color:var(--muted)}
+    .visit {color:var(--green);font-size:14px;text-decoration:none;font-weight:650;gap:5px}
+    .visit:hover {text-decoration:underline}
+    .recommended-grid .card {background:#163e31;color:white;border:none;padding:24px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+    .recommended-grid .card:nth-child(2) {background:#1d493f}
+    .recommended-grid .card:before {content:'';position:absolute;width:240px;height:240px;right:-110px;top:-130px;background:repeating-radial-gradient(circle,transparent 0 9px,#baf4c321 10px 11px);pointer-events:none}
+    .recommended-grid .card-top {position:relative}
+    .recommended-grid h3 {font-size:24px}
+    .recommended-grid .domain,.recommended-grid .site-updated {color:#c1d9cc}
+    .recommended-grid .description {color:#e1f0e7}
+    .recommended-grid .card-foot {border-color:#ffffff30}
+    .recommended-grid .visit {color:var(--lime)}
+    .recommended-grid .fact {padding:0;background:none;color:var(--lime);font-size:16px}
+    .recommended-grid .badge {background:#ffffff18;color:#e3f6de}
+    .toolbar {margin-bottom:18px;flex-wrap:wrap;gap:12px 14px}
+    .registration-note {flex-basis:100%;margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+    .search {flex:1;min-width:210px;background:white;padding:0 14px;border:1px solid #d1dbd4;border-radius:11px;color:var(--muted)}
+    input,button {font:inherit;font-size:14px}
+    input {background:none;border:0;outline:0;min-width:0;width:100%;height:44px}
+    .filters {gap:4px;flex-wrap:wrap}
+    button {cursor:pointer;padding:10px 13px;background:transparent;color:var(--muted);border:0;border-radius:9px}
+    button:hover {background:#e4eee7}
+    button[aria-pressed=true] {color:white;background:var(--green)}
+    .search:focus-within,button:focus-visible,a:focus-visible,.registered-toggle input:focus-visible {outline:3px solid #62b391;outline-offset:3px}
+    .recommended-grid .rating,.recommended-grid .registered-toggle {color:#e1f0e7}
+    .empty {text-align:center;padding:44px 6px;color:var(--muted)}
+    footer {border-top:1px solid var(--line);padding:22px 0 30px;font-size:13px}
+    footer a {color:var(--green)}
+    @media(max-width:900px){.grid {grid-template-columns:repeat(2,minmax(0,1fr))}.search {flex-basis:100%}}
+    @media(max-width:640px){.wrap {width:calc(100% - 28px)}.grid {grid-template-columns:1fr;gap:12px}.topbar {height:auto;flex-wrap:wrap;gap:8px;padding:16px 0}.top-note {font-size:12px}.hero {padding:28px 0 0}.card,.recommended-grid .card {padding:18px}button {padding:9px;font-size:13px}section {margin:24px 0 32px}}
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">✳</span>公益 API 导航</a>
+    <span class="top-note">资料更新于 <time datetime="2026-12-24">2026-12-24</time></span>
+  </header>
+  <main class="wrap">
+    <div class="hero"><h1>AI API 公益站导航</h1><p>查看签到额度、注册要求和使用限制。更新时间为资料记录时间（北京时间），不代表实时可用状态。</p></div>
+    <section id="recommendations" aria-labelledby="picks">
+      <div class="section-title"><h2 id="picks">首要推荐</h2><a class="visit" href="#all">全部站点 ↓</a></div>
+      <div class="grid recommended-grid" id="recommended-grid">
+        <article class="card" data-group="stable" data-paused="0">
+          <div class="card-top"><h3 class="site-title">AnyRouter</h3><span class="badge stable">老牌公益站</span></div>
+          <div class="domain">anyrouter.top</div>
+          <div class="facts"><span class="fact">每日签到约 $25</span></div>
+          <p class="description">需要 LinuxDo 账号，或注册满 5 年的 GitHub 账号。</p>
+          <div class="card-foot"><span class="site-updated">资料更新 <time datetime="2026-12-18T09:39:53+08:00">2026-12-18 09:39</time></span><a class="visit" href="https://anyrouter.top/sign-up?aff=lbEB" target="_blank" rel="noopener noreferrer">访问站点 ↗</a></div>
+        </article>
+        <article class="card" data-group="stable" data-paused="0">
+          <div class="card-top"><h3 class="site-title">AgentRouter</h3><span class="badge stable">老牌公益站</span></div>
+          <div class="domain">agentrouter.org</div>
+          <div class="facts"><span class="fact">每日签到约 $25</span></div>
+          <p class="description">需要注册满 1 年的 GitHub 账号。</p>
+          <div class="card-foot"><span class="site-updated">资料更新 <time datetime="2026-12-18T09:39:53+08:00">2026-12-18 09:39</time></span><a class="visit" href="https://agentrouter.org/register?aff=VF9s" target="_blank" rel="noopener noreferrer">访问站点 ↗</a></div>
+        </article>
+      </div>
+    </section>
+    <section id="all" aria-labelledby="all-title">
+      <div class="section-title"><h2 id="all-title">全部站点</h2><span id="result-count" aria-live="polite">共 14 个站点</span></div>
+      <div class="toolbar" id="toolbar" hidden>
+        <label class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="search" type="search" placeholder="搜索站点、模型或注册条件" aria-label="搜索全部站点" autocomplete="off"></label>
+        <div class="filters" role="group" aria-label="筛选全部站点">
+          <button data-filter="all" aria-pressed="true">全部</button>
+          <button data-filter="stable" aria-pressed="false">老牌公益站</button>
+          <button data-filter="new" aria-pressed="false">新增公益站</button>
+          <button data-filter="bonus" aria-pressed="false">一次性福利</button>
+          <button data-filter="paused" aria-pressed="false">维护 / 暂停</button>
+          <button data-filter="registered" aria-pressed="false">已注册</button>
+          <button data-filter="unregistered" aria-pressed="false">未注册</button>
+        </div>
+        <p class="registration-note">注册标记仅保存在当前浏览器。勾选后，站点会移至列表末尾，不再出现在首要推荐。</p>
+      </div>
+      <div class="grid" id="grid">
+        <article class="card" data-group="stable" data-paused="0">
+          <div class="card-top"><h3 class="site-title">AnyRouter</h3><span class="badge stable">老牌公益站</span></div>
+          <div class="domain">anyrouter.top</div>
+          <div class="facts"><span class="fact">每日签到约 $25</span></div>
+          <p class="description">需要 LinuxDo 账号，或注册满 5 年的 GitHub 账号。</p>
+          <div class="card-foot"><span class="site-updated">资料更新 <time datetime="2026-12-18T09:39:53+08:00">2026-12-18 09:39</time></span><a class="visit" href="https://anyrouter.top/sign-up?aff=lbEB" target="_blank" rel="noopener noreferrer">访问站点 ↗</a></div>
+        </article>
+        <article class="card" data-group="stable" data-paused="0">
+          <div class="card-top"><h3 class="site-title">AgentRouter</h3><span class="badge stable">老牌公益站</span></div>
+          <div class="domain">agentrouter.org</div>
+          <div class="facts"><span class="fact">每日签到约 $25</span></div>
+          <p class="description">需要注册满 1 年的 GitHub 账号。</p>
+          <div class="card-foot"><span class="site-updated">资料更新 <time datetime="2026-12-18T09:39:53+08:00">2026-12-18 09:39</time></span><a class="visit" href="https://agentrouter.org/register?aff=VF9s" target="_blank" rel="noopener noreferrer">访问站点 ↗</a></div>
+        </article>
+        <article class="card" data-group="new" data-paused="1">
+          <div class="card-top"><h3 class="site-title">OpenMinds</h3><span class="badge paused">维护中</span></div>
+          <div class="domain">openminds.one</div>
+          <div class="facts"><span class="fact">每日约 $200</span><span class="fact">上下文 300K</span></div>
+          <p class="description">预计维护至 2027 年 1 月初。维护前，使用量越大，可能获得的额度越多。</p>
+          <div class="card-foot"><span class="site-updated">资料更新 <time datetime="2026-12-24">2026-12-24</time></span><a class="visit" href="https://openminds.one/register?aff=PK32RARAD4NB" target="_blank" rel="noopener noreferrer">访问站点 ↗</a></div>
+        </article>
+        <article class="card" data-group="new" data-paused="1">
+          <div class="card-top"><h3 class="site-title">Jarvis AI</h3><span class="badge paused">维护中</span></div>
+          <div class="domain">jarvisai.to</div>
+          <div class="facts"><span class="fact">每日签到约 $300</span><span class="fact">上下文 250K</span></div>
+          <p class="description">预计维护至 2027 年 1 月初。签到额度和上下文上限可能调整。</p>
+          <div class="card-foot"><span class="site-updated">资料更新 <time datetime="2026-12-24">2026-12-24</time></span><a class="visit" href="https://jarvisai.to/register?aff=DS799CZBRFJB" target="_blank" rel="noopener noreferrer">访问站点 ↗</a></div>
+        </article>
+        <article class="card" data-group="new" data-paused="0">
+          <div class="card-top"><h3 class="site-title">DuduPlus</h3><span class="badge new">新增公益站</span></div>
+          <div class="domain">api.duduplus.cv</div>
+          <div class="facts"><span class="fact">每日约 $100</span><span class="fact">Telegram 签到</span></div>
+          <p class="description">需使用网络代理或确保能直接访问相关服务，否则可能超时。</p>
+          <div class="card-foot"><span class="site-updated">资料更新 <time datetime="2026-12-18T09:39:53+08:00">2026-12-18 09:39</time></span><a class="visit" href="https://api.duduplus.cv/register?aff=33D5GXC2ZEX4" target="_blank" rel="noopener noreferrer">访问站点 ↗</a></div>
+        </article>
+        <article class="card" data-group="new" data-paused="0">
+          <div class="card-top"><h3 class="site-title">APIKey Casa</h3><span class="badge new">新增公益站</span></div>
+          <div class="domain">apikey.casa</div>
+          <div class="facts"><span class="fact">每日签到约 $20</span><span class="fact">100 并发</span></div>
+          <p class="description">计费倍率较低。按 Telegram 群组要求获取邀请码。</p>
+          <div class="card-foot"><span class="site-updated">资料更新 <time datetime="2026-12-18T09:39:53+08:00">2026-12-18 09:39</time></span><a class="visit" href="https://apikey.casa/register" target="_blank" rel="noopener noreferrer">访问站点 ↗</a></div>
+        </article>
+        <article class="card" data-group="new" data-paused="0">
+          <div class="card-top"><h3 class="site-title">星驰 API</h3><span class="badge stable">已恢复运行</span></div>
+          <div class="domain">xingchiapi.com</div>
+          <div class="facts"><span class="fact">每日签到约 $300</span><span class="fact">GPT</span></div>
+          <p class="description">对话有 100 轮限制。</p>
+          <div class="card-foot"><span class="site-updated">资料更新 <time datetime="2026-12-24">2026-12-24</time></span><a class="visit" href="https://xingchiapi.com/register?aff=8BFC8A72SH43" target="_blank" rel="noopener noreferrer">访问站点 ↗</a></div>
+        </article>
+        <article class="card" data-group="new" data-paused="0">
+          <div class="card-top"><h3 class="site-title">Omniai</h3><span class="badge stable">已恢复运行</span></div>
+          <div class="domain">sub.omniai.cc</div>
+          <div class="facts"><span class="fact">每日签到约 $300</span><span class="fact">GPT · 100 轮限制</span></div>
+          <p class="description">需加入 Telegram 群组获取注册码。</p>
+          <div class="card-foot"><span class="site-updated">资料更新 <time datetime="2026-12-24">2026-12-24</time></span><a class="visit" href="https://sub.omniai.cc/register?aff=XYAW35FFVFAS" target="_blank" rel="noopener noreferrer">访问站点 ↗</a></div>
+        </article>
+        <article class="card" data-group="new" data-paused="0">
+          <div class="card-top"><h3 class="site-title">方舟 AI</h3><span class="badge new">新增公益站</span></div>
+          <div class="domain">arcabox.org</div>
+          <div class="facts"><span class="fact">QQ 群签到领积分</span><span class="fact">付费加公益</span></div>
+          <p class="description">通过 QQ 群签到领取积分；站点同时提供付费与公益服务。</p>
+          <div class="card-foot"><span class="site-updated">资料更新 <time datetime="2026-12-24">2026-12-24</time></span><a class="visit" href="https://arcabox.org/register?aff=P982HJ6TWDYB" target="_blank" rel="noopener noreferrer">访问站点 ↗</a></div>
+        </article>
+        <article class="card" data-group="new" data-paused="0">
+          <div class="card-top"><h3 class="site-title">hollow</h3><span class="badge new">新增公益站</span></div>
+          <div class="domain">hollowapi.cv</div>
+          <div class="facts"><span class="fact">每日签到</span><span class="fact">Telegram 验证</span></div>
+          <p class="description">俄罗斯公益站，需要 Telegram（纸飞机）验证。模型有时不纯，建议作为备用渠道。</p>
+          <div class="card-foot"><span class="site-updated">资料更新 <time datetime="2026-12-24">2026-12-24</time></span><a class="visit" href="https://hollowapi.cv/sign-up?aff=M5vr" target="_blank" rel="noopener noreferrer">访问站点 ↗</a></div>
+        </article>
+        <article class="card" data-group="new" data-paused="1">
+          <div class="card-top"><h3 class="site-title">keyruo公益</h3><span class="badge paused">维护中 · 暂不可用</span></div>
+          <div class="domain">t.me</div>
+          <div class="facts"><span class="fact">每日签到 $100</span><span class="fact">GPT / Claude</span></div>
+          <p class="description">加入 Telegram 群组可另领 $100，具体规则以群公告为准。</p>
+          <div class="card-foot"><span class="site-updated">资料更新 <time datetime="2026-12-22T09:57:46+08:00">2026-12-22 09:57</time></span><a class="visit" href="https://t.me/+jk4wiTAjsBA5NGFh" target="_blank" rel="noopener noreferrer">查看群组 ↗</a></div>
+        </article>
+        <article class="card" data-group="new" data-paused="1">
+          <div class="card-top"><h3 class="site-title">FreeGG</h3><span class="badge paused">维护中 · 暂不可用</span></div>
+          <div class="domain">freegg.app</div>
+          <div class="facts"><span class="fact">每日登录约 $20</span></div>
+          <p class="description">支持直接注册，开放情况以站点公告为准。</p>
+          <div class="card-foot"><span class="site-updated">资料更新 <time datetime="2026-12-22T09:57:46+08:00">2026-12-22 09:57</time></span><a class="visit" href="https://freegg.app/sign-up?aff=PpqN" target="_blank" rel="noopener noreferrer">访问站点 ↗</a></div>
+        </article>
+        <article class="card" data-group="new" data-paused="1">
+          <div class="card-top"><h3 class="site-title">异常芙芙 API</h3><span class="badge paused">免费活动暂停</span></div>
+          <div class="domain">api3.kscsnkli.site</div>
+          <div class="facts"><span class="fact">原 GPT 活动倍率 0x00</span><span class="fact">低价国产模型</span></div>
+          <p class="description">免费活动已暂停，实际计费和可用模型以站点页面为准。</p>
+          <div class="card-foot"><span class="site-updated">资料更新 <time datetime="2026-12-22T09:57:46+08:00">2026-12-22 09:57</time></span><a class="visit" href="https://api3.kscsnkli.site/sign-up?aff=85F5F2745CBA" target="_blank" rel="noopener noreferrer">访问站点 ↗</a></div>
+        </article>
+        <article class="card" data-group="bonus" data-paused="0">
+          <div class="card-top"><h3 class="site-title">支付宝 蚂蚁数科大模型</h3><span class="badge bonus">一次性福利</span></div>
+          <div class="domain">maas.antdigital.com</div>
+          <div class="facts"><span class="fact">注册领取 3000 积分</span><span class="fact">国产模型</span></div>
+          <p class="description">新用户一次性领取，搜索「AI福利社」可再领 2000 积分。</p>
+          <div class="card-foot"><span class="site-updated">资料更新 <time datetime="2026-12-22T09:57:46+08:00">2026-12-22 09:57</time></span><a class="visit" href="https://maas.antdigital.com/invite/WHPXTYTN" target="_blank" rel="noopener noreferrer">访问站点 ↗</a></div>
+        </article>
+      </div>
+      <p class="empty" id="empty" hidden>没有匹配的站点，请更换关键词或筛选条件。</p>
+    </section>
+  </main>
+  <footer><div class="wrap">请遵守各站点服务条款。额度、模型与开放状态以站点公告为准。 · <a href="https://github.com/Zz8zZA/ai-api-web" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a></div></footer>
+  <script>
+    const ratingBySite = {
+      'AnyRouter': 9, 'AgentRouter': 10, 'OpenMinds': 8, 'Jarvis AI': 8,
+      'DuduPlus': 8, 'APIKey Casa': 9, '星驰 API': 8, 'Omniai': 8,
+      '方舟 AI': 8, 'hollow': 3, 'keyruo公益': 6, 'FreeGG': 6,
+      '异常芙芙 API': 6, '支付宝 蚂蚁数科大模型': 10
+    };
+    const allGrid = document.getElementById('grid');
+    const allCards = [...allGrid.querySelectorAll('.card')];
+    const featuredGrid = document.getElementById('recommended-grid');
+    const featuredCards = [...featuredGrid.querySelectorAll('.card')];
+    const recommendations = document.getElementById('recommendations');
+    const search = document.getElementById('search');
+    const resultCount = document.getElementById('result-count');
+    const empty = document.getElementById('empty');
+    const filters = document.querySelectorAll('[data-filter]');
+    const allSiteByName = new Map(allCards.map(card => [nameOf(card), card]));
+    const siteSearchText = new Map(allCards.map(card => [card, card.textContent.toLowerCase()]));
+    const registeredKey = 'ai-api-directory-registered-v1';
+    const registered = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(registeredKey) || '[]');
+      if (Array.isArray(saved)) saved.forEach(name => typeof name === 'string' && registered.add(name));
+    } catch { /* Keep the page usable when storage is blocked or malformed. */ }
+    let active = 'all';
+    function nameOf(card) { return card.querySelector('.site-title').textContent.trim(); }
+    function scoreOf(card) {
+      const score = ratingBySite[nameOf(card)];
+      return Number.isFinite(score) && score >= 0 && score <= 10 ? score : null;
+    }
+    function sortGrid(grid, cards) {
+      const priority = card => registered.has(nameOf(card)) ? 2 : Number(card.dataset.paused === '1');
+      const sorted = [...cards].sort((a, b) => priority(a) - priority(b) ||
+        (scoreOf(b) ?? -1) - (scoreOf(a) ?? -1));
+      let next = grid.firstElementChild;
+      for (const card of sorted) {
+        if (card === next) next = next.nextElementSibling;
+        else grid.insertBefore(card, next);
+      }
+    }
+    function applyRegisteredState() {
+      for (const card of [...allCards, ...featuredCards]) {
+        const name = nameOf(card);
+        const isRegistered = registered.has(name);
+        card.classList.toggle('is-registered', isRegistered);
+        card.querySelector('.registered-toggle input').checked = isRegistered;
+      }
+      sortGrid(allGrid, allCards);
+      sortGrid(featuredGrid, featuredCards);
+      for (const card of featuredCards) {
+        card.hidden = registered.has(nameOf(card)) || card.dataset.paused === '1';
+      }
+      recommendations.hidden = featuredCards.every(card => card.hidden);
+      filterSites();
+    }
+    function addCardTools(card) {
+      const name = nameOf(card);
+      const score = scoreOf(card);
+      const tools = document.createElement('div');
+      tools.className = 'card-tools';
+      const rating = document.createElement('span');
+      rating.className = 'rating';
+      rating.textContent = score === null ? '评分待定' : `评分 ${score}/10`;
+      const label = document.createElement('label');
+      label.className = 'registered-toggle';
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.setAttribute('aria-label', `${name}：已注册`);
+      checkbox.addEventListener('change', () => {
+        const wasFocused = document.activeElement === checkbox;
+        if (checkbox.checked) registered.add(name); else registered.delete(name);
+        try { localStorage.setItem(registeredKey, JSON.stringify([...registered])); } catch { /* Storage is optional. */ }
+        applyRegisteredState();
+        const listCard = allSiteByName.get(name);
+        if (wasFocused && (card.hidden || document.activeElement !== checkbox)) {
+          if (listCard && !listCard.hidden) listCard.querySelector('.registered-toggle input').focus();
+          else search.focus();
+        }
+      });
+      label.append(checkbox, document.createTextNode('已注册'));
+      tools.append(rating, label);
+      const description = card.querySelector('.description');
+      description.before(tools);
+    }
+    function filterSites() {
+      const query = search.value.trim().toLowerCase();
+      let count = 0;
+      for (const card of allCards) {
+        const isRegistered = registered.has(nameOf(card));
+        const matchesFilter = active === 'all' || card.dataset.group === active ||
+          (active === 'paused' && card.dataset.paused === '1') ||
+          (active === 'registered' && isRegistered) ||
+          (active === 'unregistered' && !isRegistered);
+        card.hidden = !matchesFilter || !siteSearchText.get(card).includes(query);
+        if (!card.hidden) count++;
+      }
+      resultCount.textContent = `显示 ${count} / ${allCards.length} 个站点`;
+      empty.textContent = active === 'registered' && !query ? '还没有标记为已注册的站点。' : '没有匹配的站点，请更换关键词或筛选条件。';
+      empty.hidden = count !== 0;
+    }
+    for (const card of [...allCards, ...featuredCards]) addCardTools(card);
+    for (const button of filters) {
+      button.addEventListener('click', () => {
+        active = button.dataset.filter;
+        for (const item of filters) item.setAttribute('aria-pressed', String(item === button));
+        filterSites();
+      });
+    }
+    search.addEventListener('input', filterSites);
+    applyRegisteredState();
+    document.getElementById('toolbar').hidden = false;
+  </script>
+</body>
+</html>
